@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SLU Raffle System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Pro:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="confetti-overlay"></div>
+
+    <!-- RAFFLE MODAL -->
+    <div
+      id="raffle-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-prize-title"
+    >
+      <div id="modal-inner">
+        <div id="modal-header">
+          <span id="modal-prize-title"
+            ><i class="bi bi-dice-5"></i> Drawing&hellip;</span
+          >
+          <button
+            id="modal-close"
+            onclick="closeRaffleModal()"
+            aria-label="Close"
+          >
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <div id="modal-body">
+          <p id="modal-subtitle"></p>
+          <div class="flipcards-grid" id="flipcards-grid"></div>
+          <div id="modal-footer">
+            <div class="ornament" style="margin-bottom: 6px">✦ ✦ ✦</div>
+            <div class="done-text">
+              <i class="bi bi-trophy-fill"></i>&nbsp; Winners Confirmed &nbsp;<i
+                class="bi bi-trophy-fill"
+              ></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+      <div class="ornament">✦ ✦ ✦</div>
+      <h1>SLU 7th Annieversary</h1>
+      <p>Raffle System</p>
+    </header>
+
+    <!-- NAV -->
+    <nav>
+      <button class="nav-btn active" onclick="showSection('prizes', this)">
+        <i class="bi bi-gift"></i> Prizes
+      </button>
+      <button class="nav-btn" onclick="showSection('participants', this)">
+        <i class="bi bi-people"></i> Participants
+      </button>
+      <button class="nav-btn" onclick="showSection('raffle', this)">
+        <i class="bi bi-dice-5"></i> Draw Raffle
+      </button>
+      <button class="nav-btn" onclick="showSection('winners', this)">
+        <i class="bi bi-trophy"></i> Winners
+      </button>
+    </nav>
+
+    <!-- PRIZES -->
+    <div id="section-prizes" class="section active">
+      <div class="card">
+        <div class="card-title">
+          <i class="bi bi-plus-circle"></i> Add Prize
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prize-name">Prize Name</label>
+            <input
+              type="text"
+              id="prize-name"
+              placeholder="e.g. Grand Prize"
+              onkeydown="if (event.key === 'Enter') addPrize();"
+            />
+          </div>
+          <div class="form-group">
+            <label for="prize-desc">Description</label>
+            <input
+              type="text"
+              id="prize-desc"
+              placeholder="e.g. iPhone 16 Pro"
+            />
+          </div>
+          <div class="form-group" style="max-width: 160px">
+            <label for="prize-winners">No. of Winners</label>
+            <input type="number" id="prize-winners" value="1" min="1" />
+          </div>
+          <div class="form-group" style="max-width: 180px">
+            <label>Prize Photo (optional)</label>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-top: 4px;
+              "
+            >
+              <img
+                id="prize-photo-preview"
+                src=""
+                class="prize-img-preview"
+                style="display: none"
+                onclick="document.getElementById('prize-photo-file').click()"
+                alt="preview"
+              />
+              <button
+                class="btn btn-outline btn-sm"
+                onclick="document.getElementById('prize-photo-file').click()"
+              >
+                <i class="bi bi-image"></i> Photo
+              </button>
+              <input
+                type="file"
+                id="prize-photo-file"
+                accept="image/*"
+                style="display: none"
+                onchange="previewPrizePhoto(this)"
+              />
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px">
+          <button class="btn btn-gold" onclick="addPrize()">
+            <i class="bi bi-plus-lg"></i> Add Prize
+          </button>
+          <button class="btn btn-outline" onclick="clearPrizeForm()">
+            <i class="bi bi-eraser"></i> Clear
+          </button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="bi bi-list-ul"></i> Prize List</div>
+        <div id="prizes-list">
+          <div class="empty-state">
+            <i class="bi bi-trophy empty-icon"></i>
+            <p>No prizes added yet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARTICIPANTS -->
+    <div id="section-participants" class="section">
+      <div class="card">
+        <div class="card-title">
+          <i class="bi bi-person-plus"></i> Add Participant Manually
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="p-name">Full Name</label>
+            <input
+              type="text"
+              id="p-name"
+              placeholder="Participant name"
+              onkeydown="if (event.key === 'Enter') addParticipant();"
+            />
+          </div>
+          <div class="form-group">
+            <label for="p-id">ID / Ticket No. (optional)</label>
+            <input type="text" id="p-id" placeholder="e.g. TKT-001" />
+          </div>
+          <div class="form-group" style="max-width: 160px">
+            <label>Photo (optional)</label>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-top: 4px;
+              "
+            >
+              <img
+                id="p-photo-preview"
+                src=""
+                class="photo-preview"
+                style="display: none"
+                onclick="document.getElementById('p-photo-file').click()"
+                alt="preview"
+              />
+              <button
+                class="btn btn-outline btn-sm"
+                onclick="document.getElementById('p-photo-file').click()"
+              >
+                <i class="bi bi-camera"></i> Photo
+              </button>
+              <input
+                type="file"
+                id="p-photo-file"
+                accept="image/*"
+                style="display: none"
+                onchange="previewPhoto(this)"
+              />
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="addParticipant()">
+          <i class="bi bi-person-plus-fill"></i> Add Participant
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <i class="bi bi-file-earmark-spreadsheet"></i> Import via Excel / CSV
+        </div>
+        <div
+          class="upload-area"
+          onclick="document.getElementById('excel-file').click()"
+        >
+          <i class="bi bi-cloud-upload upload-icon"></i>
+          <p>Click to upload Excel (.xlsx) or CSV file</p>
+          <p
+            style="margin-top: 6px; font-size: 0.8rem; color: var(--gold-dark)"
+          >
+            Required column:
+            <strong style="color: var(--gold)">Name</strong> &nbsp;|&nbsp;
+            Optional: ID, Photo URL
+          </p>
+          <input
+            type="file"
+            id="excel-file"
+            accept=".xlsx,.xls,.csv"
+            onchange="importExcel(this)"
+          />
+        </div>
+        <div id="import-status" style="margin-top: 12px"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <i class="bi bi-people-fill"></i> Participants (<span id="p-count"
+            >0</span
+          >)
+        </div>
+        <div
+          style="display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap"
+        >
+          <input
+            type="text"
+            id="p-search"
+            placeholder="Search participants…"
+            style="max-width: 300px"
+            oninput="renderParticipants()"
+          />
+          <button
+            class="btn btn-danger btn-sm"
+            onclick="clearAllParticipants()"
+          >
+            <i class="bi bi-trash"></i> Clear All
+          </button>
+        </div>
+        <div id="participants-list">
+          <div class="empty-state">
+            <i class="bi bi-people empty-icon"></i>
+            <p>No participants added yet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRAW RAFFLE -->
+    <div id="section-raffle" class="section">
+      <div class="card">
+        <div class="card-title">
+          <i class="bi bi-dice-5"></i> Draw Configuration
+        </div>
+        <div class="raffle-controls">
+          <div class="form-group raffle-select">
+            <label for="raffle-prize-select">Select Prize to Draw</label>
+            <select id="raffle-prize-select" onchange="updateRaffleInfo()">
+              <option value="">-- Select a Prize --</option>
+            </select>
+          </div>
+          <div>
+            <button class="btn btn-gold" onclick="startRaffle()">
+              <i class="bi bi-shuffle"></i> Draw Winners
+            </button>
+          </div>
+        </div>
+        <div
+          id="raffle-info"
+          style="color: var(--text-dim); font-size: 0.95rem"
+        ></div>
+      </div>
+    </div>
+
+    <!-- WINNERS -->
+    <div id="section-winners" class="section">
+      <div class="card">
+        <div class="card-title"><i class="bi bi-funnel"></i> Filter</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="winners-filter">Filter by Prize</label>
+            <select id="winners-filter" onchange="renderWinners()">
+              <option value="">All Prizes</option>
+            </select>
+          </div>
+          <div
+            class="form-group"
+            style="max-width: 220px; align-self: flex-end"
+          >
+            <button class="btn btn-danger btn-sm" onclick="clearAllWinners()">
+              <i class="bi bi-trash"></i> Clear All Winners
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="winners-list">
+        <div class="empty-state">
+          <i class="bi bi-award empty-icon"></i>
+          <p>No winners drawn yet</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1150 @@
+/* =============================================
+   ROYAL RAFFLE SYSTEM — style.css
+   Theme: Warm Cream-Red, White Cards, Gold Titles
+   Fonts: Cinzel (display) + Crimson Pro (body)
+   ============================================= */
+
+:root {
+  --red: #c0171e;
+  --red-dark: #8b0f14;
+  --gold: #d4af37;
+  --gold-light: #f5e27a;
+  --gold-dark: #9a7d0a;
+  --white: #ffffff;
+  --white-soft: #f9f7f5;
+  --border-card: #e2ddd8;
+  --text: #1c1410;
+  --text-mid: #3a3028;
+  --text-dim: #7a6e65;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── BODY — red dominant, white bloom center like the reference image ── */
+body {
+  background-color: #cc1a1a;
+  background-image:
+    /* White-cream bloom at top-right, like in image */
+    radial-gradient(
+      ellipse 55% 55% at 75% 20%,
+      rgba(255, 252, 248, 0.92) 0%,
+      rgba(255, 240, 235, 0.55) 35%,
+      transparent 70%
+    ),
+    /* Softer secondary bloom bottom-left */
+    radial-gradient(
+        ellipse 40% 38% at 18% 82%,
+        rgba(255, 245, 240, 0.45) 0%,
+        transparent 60%
+      ),
+    /* Deep rich red base everywhere else */
+    linear-gradient(135deg, #c01020 0%, #b5101e 40%, #c8151f 70%, #a80d18 100%);
+  color: var(--text);
+  font-family: "Crimson Pro", serif;
+  font-size: 1.05rem;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #e0d5cc;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--red);
+  border-radius: 4px;
+}
+
+/* ── HEADER ── */
+header {
+  text-align: center;
+  padding: 52px 24px 28px;
+}
+header::after {
+  content: "";
+  display: block;
+  width: 360px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 22px auto 0;
+}
+header h1 {
+  font-family: "Cinzel", serif;
+  font-size: clamp(2.1rem, 5vw, 3.8rem);
+  font-weight: 900;
+  background: linear-gradient(
+    135deg,
+    var(--gold-light),
+    var(--gold),
+    var(--gold-dark)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  /* Readable shadow on warm bg */
+  filter: drop-shadow(0 2px 6px rgba(120, 60, 0, 0.18));
+}
+header p {
+  color: rgba(255, 240, 230, 0.88);
+  font-size: 1rem;
+  letter-spacing: 3px;
+  margin-top: 10px;
+  text-transform: uppercase;
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+}
+.ornament {
+  text-align: center;
+  color: var(--gold-light);
+  opacity: 0.85;
+  font-size: 1.2rem;
+  letter-spacing: 8px;
+  margin: 10px 0;
+}
+
+/* ── NAV ── */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px 20px 24px;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  padding: 11px 26px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+  font-family: "Cinzel", serif;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 4px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.nav-btn:hover,
+.nav-btn.active {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(192, 23, 30, 0.35);
+}
+
+/* ── SECTIONS ── */
+.section {
+  display: none;
+  padding: 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.section.active {
+  display: block;
+}
+
+/* ── CARD — crisp white panels ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  padding: 30px;
+  margin-bottom: 24px;
+  position: relative;
+  box-shadow:
+    0 4px 24px rgba(120, 40, 30, 0.1),
+    0 1px 4px rgba(0, 0, 0, 0.05);
+  color: var(--text);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  border-radius: 8px 8px 0 0;
+}
+.card-title {
+  font-family: "Cinzel", serif;
+  color: var(--gold-dark);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+/* ── FORMS ── */
+.form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.form-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red-dark);
+  margin-bottom: 7px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  background: var(--white-soft);
+  border: 1.5px solid var(--border-card);
+  color: var(--text);
+  font-family: "Crimson Pro", serif;
+  font-size: 1.05rem;
+  padding: 10px 14px;
+  outline: none;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+  border-radius: 4px;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(192, 23, 30, 0.12);
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+select option {
+  background: #fff;
+  color: var(--text);
+}
+
+/* Placeholder text clearly visible */
+input::placeholder {
+  color: #b0a89e;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  padding: 11px 28px;
+  font-family: "Cinzel", serif;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s;
+  font-weight: 700;
+  border-radius: 4px;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: #2a1a00;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.35);
+}
+.btn-gold:hover {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.5);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--red);
+  color: var(--red-dark);
+}
+.btn-outline:hover {
+  background: var(--red);
+  color: #fff;
+}
+.btn-danger {
+  background: transparent;
+  border: 1.5px solid #f0aaaa;
+  color: #cc2222;
+}
+.btn-danger:hover {
+  background: #cc2222;
+  color: #fff;
+  border-color: #cc2222;
+}
+.btn-sm {
+  padding: 6px 16px;
+  font-size: 0.68rem;
+}
+
+/* ── TABLE ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red-dark);
+  border-bottom: 2px solid #ede8e2;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  background: #faf8f5;
+}
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0ece7;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+tr:hover td {
+  background: rgba(212, 175, 55, 0.05);
+}
+
+/* ── BADGE ── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1.5px solid;
+  font-family: "Cinzel", serif;
+  border-radius: 3px;
+}
+.badge-gold {
+  border-color: var(--gold);
+  color: var(--gold-dark);
+  background: rgba(212, 175, 55, 0.09);
+}
+.badge-dim {
+  border-color: #d0c8c0;
+  color: var(--text-dim);
+}
+
+/* ── PARTICIPANTS ── */
+.participants-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.participant-tag {
+  background: var(--white-soft);
+  border: 1.5px solid #e0d8d0;
+  color: var(--text);
+  padding: 7px 14px;
+  font-size: 0.98rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 4px;
+  transition: border-color 0.2s;
+}
+.participant-tag.winner-tag {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.09);
+  color: var(--gold-dark);
+}
+.participant-tag .remove-p {
+  background: none;
+  border: none;
+  color: #c0b0a8;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+.participant-tag .remove-p:hover {
+  color: #cc2222;
+}
+
+/* ── UPLOAD AREA ── */
+.upload-area {
+  border: 2px dashed #d8cfc7;
+  padding: 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: #faf8f5;
+  border-radius: 6px;
+}
+.upload-area:hover {
+  border-color: var(--red);
+  background: rgba(192, 23, 30, 0.03);
+}
+.upload-area .upload-icon {
+  font-size: 2.4rem;
+  color: var(--red);
+  opacity: 0.5;
+  display: block;
+  margin-bottom: 12px;
+}
+.upload-area:hover .upload-icon {
+  opacity: 0.85;
+}
+.upload-area p {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+}
+.upload-area input {
+  display: none;
+}
+
+/* ── ALERTS ── */
+.alert {
+  padding: 14px 20px;
+  border-left: 3px solid var(--gold);
+  background: rgba(212, 175, 55, 0.07);
+  margin-bottom: 16px;
+  font-size: 1rem;
+  border-radius: 0 4px 4px 0;
+  color: var(--text);
+}
+.alert-error {
+  border-left-color: #cc2222;
+  background: rgba(204, 34, 34, 0.06);
+  color: #c01010;
+}
+.alert-success {
+  border-left-color: var(--gold);
+  color: var(--gold-dark);
+}
+
+/* ── SPINNER ── */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #e8e0d8;
+  border-top-color: var(--red);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 20px auto;
+}
+
+/* ── PHOTO PREVIEWS ── */
+.photo-preview {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-dark);
+  object-fit: cover;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+.photo-preview:hover {
+  border-color: var(--gold);
+}
+.prize-img-preview {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  border: 2px solid var(--gold-dark);
+  object-fit: cover;
+  cursor: pointer;
+  display: block;
+  transition: border-color 0.3s;
+}
+.prize-img-preview:hover {
+  border-color: var(--gold);
+}
+.prize-img-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+  vertical-align: middle;
+}
+
+/* ── WINNERS LIST ── */
+.winners-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.winner-list-card {
+  background: var(--white-soft);
+  border: 1px solid #e0d8d0;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  border-radius: 6px;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.winner-list-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 3px 18px rgba(212, 175, 55, 0.15);
+}
+.winner-list-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  border-radius: 6px 6px 0 0;
+}
+.winner-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.winner-avatar-ph {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid #e0d0c0;
+  background: rgba(212, 175, 55, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--gold-dark);
+  flex-shrink: 0;
+}
+.winner-info .name {
+  font-family: "Cinzel", serif;
+  font-size: 0.98rem;
+  color: var(--text);
+  font-weight: 700;
+}
+.winner-info .prize {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+.winner-rank {
+  margin-left: auto;
+  font-family: "Cinzel", serif;
+  font-size: 1.5rem;
+  color: rgba(212, 175, 55, 0.4);
+  font-weight: 900;
+}
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-dim);
+}
+.empty-state .empty-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  opacity: 0.28;
+  display: block;
+}
+.empty-state p {
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.88rem;
+  font-family: "Cinzel", serif;
+}
+
+/* ── RAFFLE CONTROLS ── */
+.raffle-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.raffle-select {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ================================================
+   RAFFLE DRAW MODAL
+   ================================================ */
+#raffle-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(60, 10, 10, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 20px 10px;
+}
+#raffle-modal.open {
+  display: flex;
+  animation: modalFadeIn 0.4s ease;
+}
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+#modal-inner {
+  position: relative;
+  /* Full wide — uses nearly the full viewport width */
+  width: 98vw;
+  max-width: 1600px;
+  background: var(--white);
+  border: 1px solid var(--border-card);
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 55, 0.14) inset,
+    0 30px 80px rgba(0, 0, 0, 0.35);
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  animation: modalSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes modalSlideUp {
+  from {
+    transform: translateY(50px) scale(0.97);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+#modal-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-light),
+    var(--gold),
+    var(--gold-light),
+    transparent
+  );
+}
+
+#modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 32px 18px;
+  border-bottom: 1px solid #ece8e2;
+  background: #faf8f5;
+}
+#modal-prize-title {
+  font-family: "Cinzel", serif;
+  font-size: clamp(1.05rem, 2.5vw, 1.5rem);
+  color: var(--red-dark);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+#modal-close {
+  width: 38px;
+  height: 38px;
+  background: #f5f0ec;
+  border: 1.5px solid #ddd;
+  color: var(--text-mid);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+#modal-close:hover {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+
+#modal-body {
+  padding: 28px 24px 36px;
+  background: var(--white);
+}
+#modal-subtitle {
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-size: 0.78rem;
+  letter-spacing: 4px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 26px;
+}
+
+/* ── FLIP CARDS GRID ──
+   Wide wrap: shows ALL cards side by side.
+   If too many to fit, they shrink gracefully.
+   Wrap is allowed so very large counts go to next row.
+*/
+.flipcards-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap; /* wrap to next row for large counts */
+  gap: 14px;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  padding: 8px 4px 16px;
+}
+
+/* ── FLIP CARD ──
+   Size adapts via JS CSS var.
+   Min-width prevents cards from becoming unusable tiny.
+*/
+.flip-card {
+  --card-w: 200px;
+  --card-h: 290px;
+  width: var(--card-w);
+  height: var(--card-h);
+  perspective: 1200px;
+  flex-shrink: 1; /* allow shrink when crowded */
+  flex-grow: 0;
+}
+
+.flip-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.2s cubic-bezier(0.2, 0, 0.1, 1);
+}
+.flip-card-inner.flipped {
+  transform: rotateX(180deg);
+}
+
+@keyframes suspenseSpin {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(1800deg);
+  }
+}
+.flip-card-inner.spinning {
+  animation: suspenseSpin 5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* Front face — prize photo or rabbit, with number + label overlay */
+.flip-card-front {
+  background: #1a0205;
+  border: 2px solid var(--gold);
+  box-shadow: 0 4px 20px rgba(120, 30, 20, 0.18);
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 16px;
+}
+
+/* Rabbit OR prize image on the front */
+.flip-card-front .rabbit-bg {
+  position: absolute;
+  inset: 0;
+  background-size: 88%;
+  background-repeat: no-repeat;
+  background-position: center 6%;
+  opacity: 0.82;
+  filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.25));
+}
+.flip-card-front .front-prize-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  opacity: 1;
+}
+
+/* Gradient so label text is readable at bottom */
+.flip-card-front .front-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 48%;
+  background: linear-gradient(
+    to top,
+    rgba(10, 0, 2, 0.92) 0%,
+    rgba(10, 0, 2, 0.55) 55%,
+    transparent 100%
+  );
+}
+
+/* Number + label sitting at bottom of front */
+.flip-card-front .front-label-wrap {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.flip-card-front .card-num {
+  font-family: "Cinzel", serif;
+  font-size: 2.4rem;
+  color: var(--gold-light);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 16px rgba(212, 175, 55, 0.6);
+}
+.flip-card-front .card-label {
+  font-family: "Cinzel", serif;
+  font-size: 0.52rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 2px;
+}
+
+/* Back — rich red, gold border, rabbit always behind */
+.flip-card-back {
+  background: linear-gradient(160deg, #c51a22 0%, #8b0f14 55%, #a80f18 100%);
+  border: 2px solid var(--gold);
+  transform: rotateX(180deg);
+  position: absolute; /* must be absolute inside flip-card-inner */
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.22) inset;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 22px;
+}
+.flip-card-back .rabbit-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: 85%;
+  background-repeat: no-repeat;
+  background-position: center 6%;
+  opacity: 0.72;
+  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.35));
+}
+/* prize image on the BACK face when prize has a photo */
+.flip-card-back .front-prize-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  opacity: 0.85;
+}
+.flip-card-back .back-overlay {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 52%;
+  background: linear-gradient(
+    to top,
+    rgba(70, 0, 6, 0.97) 0%,
+    rgba(70, 0, 6, 0.65) 55%,
+    transparent 100%
+  );
+}
+.flip-card-back .c {
+  position: absolute;
+  font-size: 0.62rem;
+  color: rgba(212, 175, 55, 0.7);
+  z-index: 2;
+  line-height: 1;
+}
+.flip-card-back .c.tl {
+  top: 7px;
+  left: 9px;
+}
+.flip-card-back .c.tr {
+  top: 7px;
+  right: 9px;
+}
+.flip-card-back .c.bl {
+  bottom: 7px;
+  left: 9px;
+}
+.flip-card-back .c.br {
+  bottom: 7px;
+  right: 9px;
+}
+.flip-card-back .winner-wrap {
+  position: relative;
+  z-index: 10; /* well above rabbit, overlay, and corners */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+}
+.flip-card-back .winner-photo-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  object-fit: cover;
+  margin-bottom: 3px;
+}
+.flip-card-back .winner-name {
+  font-family: "Cinzel", serif;
+  font-size: clamp(0.72rem, 1.4vw, 1rem);
+  color: #fff5cc;
+  font-weight: 700;
+  word-break: break-word;
+  text-align: center;
+  line-height: 1.3;
+  text-shadow:
+    0 0 16px rgba(212, 175, 55, 0.8),
+    0 1px 4px rgba(0, 0, 0, 0.9);
+}
+.flip-card-back .winner-label {
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 220, 180, 0.85);
+  font-family: "Cinzel", serif;
+}
+
+@keyframes cardGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.28) inset;
+  }
+  50% {
+    box-shadow: 0 0 48px rgba(212, 175, 55, 0.65) inset;
+  }
+}
+.flip-card-inner.flipped .flip-card-back {
+  animation: cardGlow 2s ease-in-out infinite 1s;
+}
+
+/* flipcards scrollbar (horizontal when wrapping overflows on small screens) */
+.flipcards-grid::-webkit-scrollbar {
+  height: 4px;
+}
+.flipcards-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+.flipcards-grid::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 2px;
+}
+
+/* Modal footer */
+#modal-footer {
+  text-align: center;
+  padding-top: 22px;
+}
+#modal-footer .done-text {
+  font-family: "Cinzel", serif;
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  color: var(--gold-dark);
+  text-transform: uppercase;
+  display: none;
+  animation: fadeInUp 0.5s ease;
+}
+#modal-footer .done-text.show {
+  display: block;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── NAME TICKER (suspense rolling bar below cards) ── */
+#name-ticker {
+  display: none;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--red-dark);
+  background: linear-gradient(135deg, #fffdf5, #fdf5e0);
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  padding: 14px 28px;
+  margin: 0 auto 22px;
+  max-width: 600px;
+  min-height: 56px;
+  box-shadow:
+    0 4px 20px rgba(192, 23, 30, 0.15),
+    0 0 0 1px rgba(212, 175, 55, 0.2) inset;
+  transition: color 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+#name-ticker::before {
+  content: "🎲 Drawing...";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.58rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  font-family: "Cinzel", serif;
+  font-weight: 400;
+}
+#name-ticker.ticker-visible {
+  display: block;
+}
+#name-ticker.ticker-locked {
+  color: var(--red);
+  background: linear-gradient(135deg, #fff8e0, #fdf0c0);
+  border-color: var(--gold);
+  box-shadow:
+    0 4px 28px rgba(212, 175, 55, 0.4),
+    0 0 0 2px rgba(212, 175, 55, 0.3) inset;
+  animation: tickerPulse 0.5s ease;
+}
+@keyframes tickerPulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ── NAME POP-IN on flip card reveal ── */
+.hidden-name {
+  visibility: hidden;
+}
+@keyframes namePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(12px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.18) translateY(-3px);
+  }
+  80% {
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.name-pop {
+  animation: namePop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ── CONFETTI ── */
+#confetti-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  animation: confettiFall linear forwards;
+  border-radius: 1px;
+}
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .flip-card {
+    --card-w: 130px;
+    --card-h: 190px;
+  }
+  .flip-card-front .card-num {
+    font-size: 2.2rem;
+  }
+  #modal-body {
+    padding: 18px 10px 28px;
+  }
+  #modal-header {
+    padding: 16px 14px 14px;
+  }
+  .flipcards-grid {
+    gap: 10px;
+  }
+}
+@media (max-width: 400px) {
+  .flip-card {
+    --card-w: 110px;
+    --card-h: 160px;
+  }
+}
